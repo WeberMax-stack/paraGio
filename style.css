@@ -1,0 +1,87 @@
+  * {
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #ffd6e7 0%, #ffe8f1 48%, #fff5f8 100%);
+      color: #4a2335;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Slider rosa pastel estilizado */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #f9a8d4 0%, #e05780 100%);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #e05780;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(224, 87, 128, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #e05780;
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(224, 87, 128, 0.45);
+      cursor: pointer;
+    }
+
+    #canvas-container {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #canvas-container:active {
+      cursor: grabbing;
+    }
+
+    /* Rótulos flutuantes projetados em tempo real sobre a cabeça dos avatares */
+    .floating-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+      white-space: nowrap;
+      will-change: left, top, opacity;
+      z-index: 10;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .reveal-card {
+      animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
